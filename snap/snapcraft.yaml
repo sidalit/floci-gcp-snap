@@ -12,9 +12,12 @@ description: |
 
   The service starts on localhost and persists its state across restarts.
   Docker-backed services, including Cloud Run, Cloud SQL, Managed Kafka and
-  GKE, require a separately installed Docker Engine and a manual interface
-  connection. This is a development emulator; its APIs are not an
-  authenticated service.
+  GKE, require a separately installed Docker Engine. For these features,
+  connect:
+
+     sudo snap connect floci-gcp:docker
+
+  This is a development emulator; its APIs are not an authenticated service.
 license: MIT
 grade: stable
 confinement: strict
