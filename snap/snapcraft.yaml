@@ -1,6 +1,6 @@
 name: floci-gcp
 base: core26
-version: '0.12.0'
+version: '0.16.0'
 title: Floci GCP
 icon: snap/gui/floci-gcp.png
 summary: A local GCP emulator for development and testing
