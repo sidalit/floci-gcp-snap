@@ -55,6 +55,12 @@ sudo snap set floci-gcp port=4589
 
 State lives in `/var/snap/floci-gcp/common/data`. Other [upstream settings](https://floci.io/floci-gcp/configuration/advanced/application-yml/) go in `/var/snap/floci-gcp/common/config/application.properties`; restart the daemon after editing.
 
+To let the foreground `floci-gcp` command use files on external drives:
+
+```bash
+sudo snap connect floci-gcp:removable-media    # optional: /media, /mnt
+```
+
 ## Limitations
 
 - The emulator has no authentication: keep it on loopback or a trusted network.
