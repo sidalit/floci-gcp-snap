@@ -5,19 +5,33 @@ title: Floci GCP
 icon: snap/gui/floci-gcp.png
 summary: A local GCP emulator for development and testing
 description: |
-  Floci GCP provides GCP-compatible gRPC and REST APIs for local development,
-  testing and CI, including Cloud Storage, Pub/Sub, Firestore, Datastore,
-  Secret Manager, Cloud KMS, IAM and Cloud Logging. Point your GCP SDK,
-  gcloud or infrastructure tools at http://127.0.0.1:4588.
+  Floci GCP emulates Google Cloud on your computer for development, testing
+  and CI. It covers Cloud Storage, Pub/Sub, Firestore, Datastore, Secret
+  Manager, Cloud KMS, IAM, Cloud Logging and more, over gRPC and REST.
 
-  The service starts on localhost and persists its state across restarts.
-  Docker-backed services, including Cloud Run, Cloud SQL, Managed Kafka and
-  GKE, require a separately installed Docker Engine. For these features,
-  connect:
+  **Requirements**
+
+  Cloud Run, Cloud SQL, Managed Kafka, GKE and the web console need Docker
+  Engine, installed separately.
+
+  **Getting started**
+
+  The service starts after installation on `http://127.0.0.1:4588`. Point your
+  GCP SDK, gcloud or infrastructure tools at it.
+
+  **Settings**
+
+     sudo snap set floci-gcp port=4589
+
+  Data is kept in /var/snap/floci-gcp/common/data.
+
+  **Access**
+
+  The APIs have no login and are reachable from this machine only. To use the
+  services that need Docker, run:
 
      sudo snap connect floci-gcp:docker
-
-  This is a development emulator; its APIs are not an authenticated service.
+     sudo snap restart floci-gcp.daemon
 license: MIT
 grade: stable
 confinement: strict
